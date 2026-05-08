@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Smart-Transacts — Global Crypto Payments</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ============================================================
+   DESIGN SYSTEM — Wise-inspired, refined dark-green palette
+   ============================================================ */
+:root {
+  --brand:       #163300;
+  --brand-mid:   #1e4a00;
+  --brand-light: #2d6a00;
+  --lime:        #9fe870;
+  --lime-dim:    #7bc44f;
+  --surface:     #ffffff;
+  --surface2:    #f5f6f0;
+  --surface3:    #eceee6;
+  --border:      #d8dbd0;
+  --text:        #163300;
+  --text2:       #4a5240;
+  --text3:       #8a9280;
+  --red:         #e5213c;
+  --amber:       #f5a623;
+  --blue:        #0057b8;
+  --radius:      12px;
+  --radius-lg:   20px;
+  --shadow:      0 2px 16px rgba(22,51,0,0.08);
+  --shadow-lg:   0 8px 40px rgba(22,51,0,0.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--surface2);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   PAGES
+   ============================================================ */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+.topbar {
+  background: var(--brand);
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--lime);
+  letter-spacing: -0.02em;
+}
+.topbar-logo .dot {
+  width: 28px; height: 28px;
+  background: var(--lime);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: var(--brand);
+}
+.topbar-nav { display: flex; align-items: center; gap: 6px; }
+.topbar-nav a {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 8px;
+  transition: all 0.18s;
+  cursor: pointer;
+}
+.topbar-nav a:hover { background: rgba(255,255,255,0.1); color: white; }
+.topbar-login {
+  background: var(--lime);
+  color: var(--brand);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Sora', sans-serif;
+  transition: all 0.18s;
+}
+.topbar-login:hover { background: #b8f080; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  background: var(--brand);
+  padding: 60px 5% 0;
+  overflow: hidden;
+  position: relative;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 60px;
+  background: var(--surface2);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: end;
+}
+.hero-text { padding-bottom: 60px; }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(159,232,112,0.12);
+  border: 1px solid rgba(159,232,112,0.3);
+  color: var(--lime);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 50px;
+  margin-bottom: 22px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hero-eyebrow span {
+  width: 6px; height: 6px;
+  background: var(--lime);
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: white;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+.hero h1 em { color: var(--lime); font-style: normal; }
+.hero-sub {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  max-width: 420px;
+  margin-bottom: 32px;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-hero-primary {
+  background: var(--lime);
+  color: var(--brand);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 13px 28px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 8px;
+}
+.btn-hero-primary:hover { background: #b8f080; transform: translateY(-1px); box-shadow: 0 6px 24px rgba(159,232,112,0.35); }
+.btn-hero-ghost {
+  background: transparent;
+  color: rgba(255,255,255,0.75);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 13px 24px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-hero-ghost:hover { border-color: rgba(255,255,255,0.5); color: white; }
+
+/* ============================================================
+   PAYMENT CARD (hero right side)
+   ============================================================ */
+.pay-card {
+  background: white;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.pay-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px;
+}
+.pay-card-title { font-size: 0.78rem; font-weight: 700; color: var(--text2); letter-spacing: 0.06em; text-transform: uppercase; }
+.pay-card-badge {
+  display: flex; align-items: center; gap: 5px;
+  background: #f0fce8;
+  color: var(--brand-light);
+  font-size: 0.7rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 50px;
+}
+.pay-card-badge span { width:6px;height:6px;background:var(--lime-dim);border-radius:50%;animation:blink 2s ease-in-out infinite; }
+
+/* Amount display */
+.amount-display {
+  background: var(--surface2);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: border-color 0.18s;
+  position: relative;
+}
+.amount-display:hover, .amount-display:focus-within { border-color: var(--brand-light); }
+.amount-label { font-size: 0.72rem; font-weight: 600; color: var(--text3); margin-bottom: 4px; letter-spacing: 0.04em; text-transform: uppercase; }
+.amount-row { display: flex; align-items: center; gap: 10px; }
+.currency-flag {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+  background: var(--surface3);
+}
+.amount-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text);
+  background: none;
+  border: none;
+  outline: none;
+  width: 100%;
+  cursor: pointer;
+  letter-spacing: -0.02em;
+}
+.currency-code {
+  font-size: 0.82rem; font-weight: 700; color: var(--text2);
+  background: var(--surface3);
+  padding: 4px 10px; border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 4px;
+  border: none;
+  font-family: 'Sora', sans-serif;
+}
+.currency-code:hover { background: var(--border); }
+.currency-code svg { width: 10px; height: 10px; opacity: 0.5; }
+
+/* Swap icon */
+.swap-row {
+  display: flex; align-items: center; justify-content: center;
+  margin: -6px 0;
+  position: relative; z-index: 1;
+}
+.swap-btn {
+  width: 36px; height: 36px;
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+}
+.swap-btn:hover { border-color: var(--brand-light); transform: rotate(180deg); }
+
+/* Fee row */
+.fee-row {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 14px 0;
+  font-size: 0.78rem; color: var(--text2);
+}
+.fee-row strong { color: var(--text); font-weight: 600; }
+.fee-rate { display: flex; align-items: center; gap: 6px; }
+.fee-rate .rate-val { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--brand-light); }
+
+/* Accept button */
+.btn-accept {
+  width: 100%;
+  background: var(--brand);
+  color: white;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  padding: 16px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  letter-spacing: -0.01em;
+}
+.btn-accept:hover { background: var(--brand-mid); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(22,51,0,0.25); }
+.btn-accept svg { width: 18px; height: 18px; }
+
+.pay-trust {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; margin-top: 14px;
+}
+.pay-trust-item { display: flex; align-items: center; gap: 5px; font-size: 0.7rem; color: var(--text3); }
+.pay-trust-item svg { width: 12px; height: 12px; color: var(--lime-dim); }
+
+/* Currency dropdown */
+.currency-dropdown {
+  position: absolute;
+  top: 100%; left: 0; right: 0;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+  overflow: hidden;
+  margin-top: 4px;
+  display: none;
+}
+.currency-dropdown.open { display: block; animation: dropIn 0.15s ease; }
+@keyframes dropIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+.curr-search {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.curr-search input {
+  width: 100%; border: 1px solid var(--border); border-radius: 8px;
+  padding: 7px 12px; font-family: 'Sora', sans-serif; font-size: 0.82rem;
+  outline: none;
+}
+.curr-search input:focus { border-color: var(--brand-light); }
+.curr-list { max-height: 200px; overflow-y: auto; }
+.curr-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; cursor: pointer; transition: background 0.12s;
+  font-size: 0.85rem;
+}
+.curr-item:hover, .curr-item.selected { background: var(--surface2); }
+.curr-item .flag { font-size: 1.1rem; width: 24px; text-align: center; }
+.curr-item .curr-name { color: var(--text2); font-size: 0.75rem; }
+
+/* ============================================================
+   PLATFORMS SECTION
+   ============================================================ */
+.section-wrap { max-width: 1100px; margin: 0 auto; padding: 60px 5%; }
+.sec-label {
+  font-size: 0.72rem; font-weight: 700; color: var(--text3);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+}
+.sec-title {
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  font-weight: 800; color: var(--text);
+  letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 10px;
+}
+.sec-sub { font-size: 0.92rem; color: var(--text2); line-height: 1.65; max-width: 520px; margin-bottom: 36px; }
+
+.platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.platform-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.platform-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--lime), var(--brand-light));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.platform-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); border-color: transparent; }
+.platform-card:hover::before { opacity: 1; }
+
+.platform-logo-wrap {
+  height: 52px;
+  display: flex; align-items: center;
+  margin-bottom: 16px;
+}
+.platform-logo-wrap img { max-height: 40px; max-width: 140px; width: auto; object-fit: contain; }
+
+.platform-name { font-size: 0.82rem; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.platform-desc { font-size: 0.78rem; color: var(--text3); line-height: 1.5; margin-bottom: 16px; }
+
+.platform-actions { display: flex; gap: 8px; }
+.pill-btn {
+  padding: 7px 14px; border-radius: 50px; font-size: 0.75rem; font-weight: 700;
+  border: none; cursor: pointer; font-family: 'Sora', sans-serif; transition: all 0.18s;
+  display: flex; align-items: center; gap: 5px;
+}
+.pill-outline {
+  background: var(--surface2); border: 1px solid var(--border); color: var(--text2);
+}
+.pill-outline:hover { background: var(--surface3); border-color: var(--text3); }
+.pill-primary {
+  background: var(--brand); color: white;
+}
+.pill-primary:hover { background: var(--brand-mid); }
+
+/* ============================================================
+   WHO SECTION
+   ============================================================ */
+.who-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.who-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  transition: all 0.2s;
+}
+.who-card:hover { box-shadow: var(--shadow); }
+.who-icon {
+  width: 44px; height: 44px;
+  background: var(--surface2);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; margin-bottom: 14px;
+}
+.who-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+.who-card p { font-size: 0.82rem; color: var(--text2); line-height: 1.6; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--brand);
+  color: rgba(255,255,255,0.5);
+  padding: 40px 5%;
+  font-size: 0.78rem;
+}
+.footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.footer-logo { font-size: 1rem; font-weight: 800; color: var(--lime); letter-spacing: -0.02em; }
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.18s; cursor: pointer; }
+.footer-links a:hover { color: white; }
+
+/* ============================================================
+   ============================================================
+   PAGE 2 — PAYMENT CONFIRMATION
+   ============================================================
+   ============================================================ */
+.confirm-page { background: var(--surface2); min-height: 100vh; }
+
+.confirm-wrap { max-width: 540px; margin: 0 auto; padding: 40px 20px 80px; }
+
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--text2); font-size: 0.82rem; font-weight: 600;
+  background: none; border: none; cursor: pointer;
+  font-family: 'Sora', sans-serif;
+  margin-bottom: 24px;
+  transition: color 0.18s;
+}
+.back-btn:hover { color: var(--text); }
+.back-btn svg { width: 14px; height: 14px; }
+
+/* Steps */
+.steps-row {
+  display: flex; align-items: center; gap: 0;
+  margin-bottom: 32px;
+}
+.step { display: flex; align-items: center; gap: 8px; flex: 1; }
+.step-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+  transition: all 0.3s;
+}
+.step-num.done { background: var(--brand); color: white; }
+.step-num.active { background: var(--lime); color: var(--brand); }
+.step-num.todo { background: var(--surface3); color: var(--text3); }
+.step-lbl { font-size: 0.72rem; font-weight: 600; color: var(--text3); white-space: nowrap; }
+.step.active .step-lbl { color: var(--brand); font-weight: 700; }
+.step-line { flex: 1; height: 2px; background: var(--border); margin: 0 8px; }
+.step-line.done { background: var(--brand); }
+
+/* Summary card */
+.summary-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.summary-header {
+  background: var(--brand);
+  padding: 22px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.summary-header-left .lbl { font-size: 0.7rem; color: rgba(255,255,255,0.5); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.summary-header-left .val { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 600; color: white; letter-spacing: -0.02em; }
+.summary-header-left .curr { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 2px; }
+.arrow-circle {
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--lime); font-size: 1.2rem;
+}
+.summary-header-right .lbl { font-size: 0.7rem; color: rgba(255,255,255,0.5); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; text-align: right; }
+.summary-header-right .val { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 600; color: var(--lime); letter-spacing: -0.02em; text-align: right; }
+.summary-header-right .curr { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 2px; text-align: right; }
+
+.summary-body { padding: 0 24px; }
+.summary-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--surface2);
+  font-size: 0.85rem;
+}
+.summary-row:last-child { border: none; }
+.summary-row .s-lbl { color: var(--text2); }
+.summary-row .s-val { font-weight: 600; color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
+.summary-row .s-val.green { color: var(--brand-light); }
+.summary-row .s-val.muted { color: var(--text3); font-family: 'Sora', sans-serif; font-size: 0.82rem; font-weight: 500; }
+
+/* Platform selector */
+.section-label {
+  font-size: 0.72rem; font-weight: 700; color: var(--text3);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px;
+}
+.platform-select-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  margin-bottom: 16px;
+}
+.platform-select-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 12px;
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex; align-items: center; gap: 10px;
+}
+.platform-select-card:hover { border-color: var(--brand-light); }
+.platform-select-card.selected { border-color: var(--brand); background: #f4f9ef; }
+.platform-select-card .ps-logo { height: 24px; width: 80px; object-fit: contain; }
+.platform-select-card .ps-name { font-size: 0.78rem; font-weight: 700; }
+
+/* Notice box */
+.notice-box {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex; gap: 10px; align-items: flex-start;
+  margin-bottom: 16px;
+  font-size: 0.8rem; color: #92400e; line-height: 1.5;
+}
+.notice-box .notice-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+/* CTA buttons on confirm page */
+.confirm-actions { display: flex; flex-direction: column; gap: 10px; }
+.btn-confirm-accept {
+  width: 100%;
+  background: var(--brand);
+  color: white;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.96rem; font-weight: 700;
+  padding: 16px; border-radius: 50px; border: none; cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.btn-confirm-accept:hover { background: var(--brand-mid); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(22,51,0,0.2); }
+.btn-confirm-refund {
+  width: 100%;
+  background: white;
+  color: var(--text2);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem; font-weight: 600;
+  padding: 14px; border-radius: 50px;
+  border: 1px solid var(--border); cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-confirm-refund:hover { background: var(--surface2); border-color: var(--text3); }
+.btn-confirm-cancel {
+  width: 100%;
+  background: white;
+  color: var(--red);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem; font-weight: 600;
+  padding: 14px; border-radius: 50px;
+  border: 1px solid #fecdd3; cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-confirm-cancel:hover { background: #fff5f5; }
+
+/* Success modal */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(22,51,0,0.5);
+  display: none; align-items: center; justify-content: center;
+  z-index: 1000; padding: 20px;
+}
+.modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.modal-box {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  max-width: 400px; width: 100%;
+  text-align: center;
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+.modal-icon { font-size: 3rem; margin-bottom: 16px; display: block; }
+.modal-title { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+.modal-sub { font-size: 0.88rem; color: var(--text2); line-height: 1.6; margin-bottom: 24px; }
+.modal-ref {
+  background: var(--surface2); border-radius: 8px; padding: 10px 16px;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--brand);
+  font-weight: 600; margin-bottom: 24px;
+}
+.btn-modal-close {
+  width: 100%; background: var(--brand); color: white;
+  font-family: 'Sora', sans-serif; font-size: 0.9rem; font-weight: 700;
+  padding: 14px; border-radius: 50px; border: none; cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-modal-close:hover { background: var(--brand-mid); }
+
+/* ============================================================
+   ADMIN PANEL (editable amounts)
+   ============================================================ */
+.admin-panel {
+  position: fixed; bottom: 20px; right: 20px; z-index: 500;
+}
+.admin-toggle {
+  width: 48px; height: 48px;
+  background: var(--brand);
+  border-radius: 50%;
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--lime); font-size: 1.1rem;
+  box-shadow: 0 4px 20px rgba(22,51,0,0.25);
+  transition: all 0.2s;
+  position: relative; z-index: 2;
+}
+.admin-toggle:hover { transform: scale(1.1); }
+.admin-toggle-lbl {
+  position: absolute; right: 56px; top: 50%; transform: translateY(-50%);
+  background: var(--brand); color: white;
+  font-size: 0.72rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 50px; white-space: nowrap;
+  pointer-events: none;
+}
+.admin-drawer {
+  position: absolute; bottom: 60px; right: 0;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  width: 320px;
+  box-shadow: var(--shadow-lg);
+  display: none;
+  animation: slideUp 0.2s ease;
+}
+.admin-drawer.open { display: block; }
+.admin-drawer h4 {
+  font-size: 0.8rem; font-weight: 700; color: var(--text);
+  margin-bottom: 4px; letter-spacing: -0.01em;
+}
+.admin-drawer .sub { font-size: 0.72rem; color: var(--text3); margin-bottom: 16px; }
+.admin-field { margin-bottom: 14px; }
+.admin-field label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--text2); margin-bottom: 5px; letter-spacing: 0.04em; text-transform: uppercase; }
+.admin-input-row { display: flex; gap: 8px; }
+.admin-input {
+  flex: 1; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 12px;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.88rem;
+  color: var(--text); outline: none; transition: border-color 0.18s;
+}
+.admin-input:focus { border-color: var(--brand-light); background: white; }
+.admin-curr-sel {
+  background: var(--surface3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 10px;
+  font-family: 'Sora', sans-serif; font-size: 0.82rem; font-weight: 600;
+  color: var(--text); outline: none; cursor: pointer;
+}
+.btn-admin-apply {
+  width: 100%; background: var(--brand); color: white;
+  font-family: 'Sora', sans-serif; font-size: 0.82rem; font-weight: 700;
+  padding: 10px; border-radius: 8px; border: none; cursor: pointer;
+  transition: all 0.2s; margin-top: 4px;
+}
+.btn-admin-apply:hover { background: var(--brand-mid); }
+.admin-divider { height: 1px; background: var(--border); margin: 14px 0; }
+
+/* Responsive */
+@media (max-width: 780px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+  .pay-card { border-radius: var(--radius-lg); }
+  .hero::after { display: none; }
+  .hero { padding-bottom: 40px; }
+  .who-grid { grid-template-columns: 1fr; }
+  .platform-select-grid { grid-template-columns: 1fr; }
+  .topbar-nav { display: none; }
+}
+@media (max-width: 500px) {
+  .platforms-grid { grid-template-columns: 1fr; }
+  .admin-drawer { width: calc(100vw - 40px); right: -8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1: HOME ===================== -->
+<div id="page-home" class="page active">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-logo">
+      <div class="dot">S</div>
+      Smart-Transacts
+    </div>
+    <nav class="topbar-nav">
+      <a>Products</a>
+      <a>Platforms</a>
+      <a>Blog</a>
+    </nav>
+    <button class="topbar-login">Log in</button>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-eyebrow"><span></span> Global Crypto Payments</div>
+        <h1>Move your money<br>around the world<br>with <em>Smart-Transacts</em></h1>
+        <p class="hero-sub">Link your M-Wallet to enjoy global transfers, real-time tracking, and instant accept, refund, and cancel controls — all in one place.</p>
+        <div class="hero-actions">
+          <button class="btn-hero-primary" onclick="goToConfirm()">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            Accept Payment
+          </button>
+        </div>
+      </div>
+
+      <!-- PAYMENT CARD (request view — read-only for recipient) -->
+      <div class="pay-card" id="heroPayCard">
+        <div class="pay-card-header">
+          <div class="pay-card-title">Payment Request</div>
+          <div class="pay-card-badge"><span></span> Awaiting confirmation</div>
+        </div>
+
+        <!-- Request message -->
+        <div style="background:var(--surface2);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px;border:1px solid var(--border);">
+          <div style="font-size:0.72rem;font-weight:700;color:var(--text3);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:6px;">You have received a payment request</div>
+          <div style="font-size:0.9rem;color:var(--text2);line-height:1.6;">Please review the amount below and confirm to proceed. No action is required until you tap <strong>Accept Payment</strong>.</div>
+        </div>
+
+        <!-- Amount to pay (read-only display) -->
+        <div class="amount-display" id="recvBlock" style="position:relative;cursor:default;">
+          <div class="amount-label">You will receive</div>
+          <div class="amount-row">
+            <div class="currency-flag" id="recvFlag">🇺🇸</div>
+            <div class="amount-value" id="recvAmtDisplay" style="cursor:default;pointer-events:none;">500.00</div>
+            <div class="currency-code" style="cursor:default;">
+              <span id="recvCurrCode">USD</span>
+            </div>
+          </div>
+          <!-- hidden inputs kept for recalc / confirm logic compatibility -->
+          <input type="hidden" id="sendAmt" value="500"/>
+          <input type="hidden" id="recvAmt" value="500"/>
+          <input type="hidden" id="sendCurrCode" value="USD"/>
+          <input type="hidden" id="recvAmtHidden" value=""/>
+        </div>
+
+        <!-- Equivalent row -->
+        <div class="fee-row">
+          <div>
+            <div style="font-size:0.72rem;color:var(--text3);margin-bottom:2px;text-transform:uppercase;letter-spacing:0.04em;font-weight:600;">Reference ID</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--brand);font-size:0.82rem;" id="heroRefId">ST-2026-XXXXXX</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.72rem;color:var(--text3);margin-bottom:2px;text-transform:uppercase;letter-spacing:0.04em;font-weight:600;">Status</div>
+            <div style="font-weight:700;color:var(--amber);font-size:0.82rem;">Pending</div>
+          </div>
+        </div>
+
+        <button class="btn-accept" onclick="goToConfirm()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Accept Payment
+        </button>
+
+        <div class="pay-trust">
+          <div class="pay-trust-item">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L1 3v5c0 4.4 3 8.5 7 9.5C12 16.5 15 12.4 15 8V3L8 0z"/></svg>
+            Secured
+          </div>
+          <div class="pay-trust-item">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 100 16A8 8 0 008 0zm0 14A6 6 0 118 2a6 6 0 010 12z"/><path d="M8 4a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 018 4zm0 8a1 1 0 110-2 1 1 0 010 2z"/></svg>
+            Encrypted
+          </div>
+          <div class="pay-trust-item">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3a3 3 0 016 0v1h2a1 1 0 011 1v8a1 1 0 01-1 1H3a1 1 0 01-1-1V5a1 1 0 011-1h2V3zm6 1H5V3a3 3 0 016 0v1z"/></svg>
+            Non-custodial
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORMS SECTION -->
+  <div class="section-wrap">
+    <div class="sec-label">Supported Platforms</div>
+    <h2 class="sec-title">One link, every major<br>crypto platform</h2>
+    <p class="sec-sub">Smart-Transacts connects seamlessly with the platforms your clients already use.</p>
+
+    <div class="platforms-grid" id="platformsGrid">
+
+      <!-- BitValve -->
+      <div class="platform-card">
+        <div class="platform-logo-wrap">
+          <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20170%2040'%20fill='%23002F22'%3e%3cpath%20d='M64.9%2022.3c0-2.2-1.4-3.3-4.1-3.3h-5.9v7h6.2c2.6%200%203.8-1.2%203.8-3.7zm-10-6.1h5.7c2.3%200%203.4-1.1%203.4-3.5%200-2.1-1.2-3.1-3.3-3.1H55v6.6zm13.5%206.4c0%203.8-2.7%206.3-6.8%206.3h-10V6.7h9.3c4%200%206.6%202.2%206.6%205.6%200%202.6-1.5%204.4-4.7%205.2%204%20.5%205.6%202.6%205.6%205.1z'/%3e%3cpath%20d='M72.4%2028.9h3.3V13.2h-3.3v15.7zm-.6-21.2c0-1.4.8-2.2%202.2-2.2%201.4%200%202.2.8%202.2%202.2%200%201.4-.8%202.3-2.2%202.3-1.4%200-2.2-.8-2.2-2.3z'/%3e%3cpath%20d='M83.9%2016.5V26h4.2v2.9h-3.2c-2.6%200-4.3-1.7-4.3-4.2v-8.2h-3.2v-2.9h3.2V8.9h3.3v4.7h4.7v2.9h-4.7z'/%3e%3cpath%20d='M111%206.7l-8.2%2022.2h-4.7L89.7%206.7h4l5%2014%201.7%205.5%201.7-5.4%205-14.1z'/%3e%3cpath%20d='M122.6%2021.1c0-3.3-1.5-4.9-4.7-4.9s-4.7%201.6-4.7%204.9%201.5%204.9%204.7%204.9%204.7-1.6%204.7-4.9zm3-7.5v14.9h-3.2v-3.1c-1%202.1-2.9%203.4-5.4%203.4-4.3%200-7-3.1-7-7.8%200-4.7%202.7-7.8%206.9-7.8%202.6%200%204.5%201.2%205.6%203.5v-3.1h3.1a'/%3e%3cpath%20d='M131.2%2028.9h3.4V6.7h-3.4z'/%3e%3cpath%20d='M152.5%2013.3l-5.8%2015.6h-4l-5.9-15.6h3.6l4.3%2013.2%204.4-13.2z'/%3e%3cpath%20d='M158.1%2019.8h8.1c-.1-2.9-1.3-4-3.9-4-2.6%200-3.9%201.3-4.2%204m11.2%202.3H158c.2%203%201.5%204.2%204.3%204.2%202.1%200%203-.5%203.7-2.3l3%201c-1.1%202.6-3.6%203.9-6.6%203.9-4.6%200-7.6-3-7.6-7.7s3.1-7.8%207.4-7.8c4.2%200%207.1%202.9%207.1%207.5.1.4.1.6%200%201.2'/%3e%3cpath%20d='M26.9%206.7V0H0v26.7h6.8v6.6h6.7v-6.6H6.8V20h6.7v-6.7H6.8V6.7h20.1v6.6h6.7V6.7z'/%3e%3cpath%20d='M20.2%2020h6.7v-6.7h-6.7z'/%3e%3cpath%20d='M13.5%2026.7h6.7V20h-6.7z'/%3e%3cpath%20d='M26.9%2026.7h6.7V20h-6.7z'/%3e%3cpath%20d='M20.2%2033.3h6.7v-6.6h-6.7z'/%3e%3cpath%20d='M13.5%2040h6.7v-6.7h-6.7z'/%3e%3c/svg%3e" alt="BitValve"/>
+        </div>
+        <div class="platform-name">BitValve</div>
+        <div class="platform-desc">Pay or receive using BitValve through M-Wallet with instant confirmation.</div>
+        <div class="platform-actions">
+          <button class="pill-btn pill-outline" onclick="openPlatformLink()">🔗 Link</button>
+          <button class="pill-btn pill-primary" onclick="goToConfirm()">✓ Accept</button>
+        </div>
+      </div>
+
+      <!-- Noones -->
+      <div class="platform-card">
+        <div class="platform-logo-wrap">
+          <img src="data:image/png;base64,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" alt="Noones"/>
+        </div>
+        <div class="platform-name">Noones</div>
+        <div class="platform-desc">Fast peer-to-peer payments powered by the Noones ecosystem.</div>
+        <div class="platform-actions">
+          <button class="pill-btn pill-outline" onclick="openPlatformLink()">🔗 Link</button>
+          <button class="pill-btn pill-primary" onclick="goToConfirm()">✓ Accept</button>
+        </div>
+      </div>
+
+      <!-- Bybit -->
+      <div class="platform-card">
+        <div class="platform-logo-wrap">
+          <img src="https://images.seeklogo.com/logo-png/41/1/bybit-logo-png_seeklogo-412982.png" alt="Bybit" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div style="display:none;align-items:center;gap:8px;font-weight:800;font-size:1rem;color:#F7A600;">
+            <div style="width:32px;height:32px;background:#F7A600;border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.9rem;">B</div>
+            Bybit
+          </div>
+        </div>
+        <div class="platform-name">Bybit</div>
+        <div class="platform-desc">Quick crypto transfers and settlements directly from your Bybit account.</div>
+        <div class="platform-actions">
+          <button class="pill-btn pill-outline" onclick="openPlatformLink()">🔗 Link</button>
+          <button class="pill-btn pill-primary" onclick="goToConfirm()">✓ Accept</button>
+        </div>
+      </div>
+
+      <!-- Coinbase -->
+      <div class="platform-card">
+        <div class="platform-logo-wrap">
+          <img src="https://rubiwire.com/static/mainapp/images/coinbase.jpeg" alt="Coinbase" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" style="border-radius:8px;"/>
+          <div style="display:none;align-items:center;gap:8px;font-weight:800;font-size:1rem;color:#0052FF;">
+            <div style="width:32px;height:32px;background:#0052FF;border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.9rem;">C</div>
+            Coinbase
+          </div>
+        </div>
+        <div class="platform-name">Coinbase</div>
+        <div class="platform-desc">Join over 1M active accounts linked with Smart-Transacts via Coinbase.</div>
+        <div class="platform-actions">
+          <button class="pill-btn pill-outline" onclick="openPlatformLink()">🔗 Link</button>
+          <button class="pill-btn pill-primary" onclick="goToConfirm()">✓ Accept</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WHO SECTION -->
+  <div style="background:var(--brand);padding:2px 0;"></div>
+  <div class="section-wrap">
+    <div class="sec-label">Who it's for</div>
+    <h2 class="sec-title">Smart-Transacts is for everyone<br>who pays or gets paid</h2>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="who-icon">👤</div>
+        <h3>Individuals</h3>
+        <p>Send and receive money worldwide instantly with zero hidden fees and real exchange rates.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">🏢</div>
+        <h3>Businesses</h3>
+        <p>Integrate multi-currency crypto payments into your workflow with a single payment link.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">⚙️</div>
+        <h3>Developers</h3>
+        <p>Use our APIs and integrations to build custom payment tools on top of Smart-Transacts.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Smart-Transacts</div>
+      <div class="footer-links">
+        <a>Privacy</a>
+        <a>Terms</a>
+        <a>Help</a>
+        <a>Blog</a>
+      </div>
+      <div>© 2026 Smart-Transacts. All rights reserved.</div>
+    </div>
+  </footer>
+
+</div><!-- /page-home -->
+
+
+<!-- ===================== PAGE 2: CONFIRM ===================== -->
+<div id="page-confirm" class="page">
+  <div class="topbar">
+    <div class="topbar-logo">
+      <div class="dot">S</div>
+      Smart-Transacts
+    </div>
+    <div style="font-size:0.78rem;color:rgba(255,255,255,0.5);">Secure Payment Confirmation</div>
+    <div style="width:72px;"></div>
+  </div>
+
+  <div class="confirm-wrap">
+
+    <!-- Back -->
+    <button class="back-btn" onclick="goHome()">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="10 4 6 8 10 12"/></svg>
+      Back to payment
+    </button>
+
+    <!-- Steps -->
+    <div class="steps-row">
+      <div class="step active">
+        <div class="step-num active">1</div>
+        <div class="step-lbl">Review</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-num todo">2</div>
+        <div class="step-lbl">Platform</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-num todo">3</div>
+        <div class="step-lbl">Confirm</div>
+      </div>
+    </div>
+
+    <!-- Summary card -->
+    <div class="summary-card">
+      <div class="summary-header" style="justify-content:center;text-align:center;flex-direction:column;gap:6px;">
+        <div class="lbl" style="font-size:0.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">Payment Request — You will receive</div>
+        <div class="val" id="confirmSendAmt" style="font-size:2rem;font-weight:800;color:var(--brand);letter-spacing:-0.03em;">$500.00</div>
+        <div class="curr" id="confirmSendCurr" style="font-size:0.85rem;color:var(--text2);">United States Dollar</div>
+      </div>
+      <div class="summary-body">
+        <div class="summary-row">
+          <span class="s-lbl">Estimated arrival</span>
+          <span class="s-val muted">Within minutes</span>
+        </div>
+        <div class="summary-row">
+          <span class="s-lbl">Transaction ID</span>
+          <span class="s-val muted" id="confirmTxId">ST-2026-XXXXXX</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Platform selector -->
+    <div class="section-label" style="margin-top:24px;">Select payment platform</div>
+    <div class="platform-select-grid" id="platformSelectGrid">
+      <div class="platform-select-card selected" onclick="selectPlatform(this,'BitValve')">
+        <img class="ps-logo" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20170%2040'%20fill='%23002F22'%3e%3cpath%20d='M64.9%2022.3c0-2.2-1.4-3.3-4.1-3.3h-5.9v7h6.2c2.6%200%203.8-1.2%203.8-3.7zm-10-6.1h5.7c2.3%200%203.4-1.1%203.4-3.5%200-2.1-1.2-3.1-3.3-3.1H55v6.6zm13.5%206.4c0%203.8-2.7%206.3-6.8%206.3h-10V6.7h9.3c4%200%206.6%202.2%206.6%205.6%200%202.6-1.5%204.4-4.7%205.2%204%20.5%205.6%202.6%205.6%205.1z'/%3e%3cpath%20d='M72.4%2028.9h3.3V13.2h-3.3v15.7zm-.6-21.2c0-1.4.8-2.2%202.2-2.2%201.4%200%202.2.8%202.2%202.2%200%201.4-.8%202.3-2.2%202.3-1.4%200-2.2-.8-2.2-2.3z'/%3e%3cpath%20d='M83.9%2016.5V26h4.2v2.9h-3.2c-2.6%200-4.3-1.7-4.3-4.2v-8.2h-3.2v-2.9h3.2V8.9h3.3v4.7h4.7v2.9h-4.7z'/%3e%3cpath%20d='M111%206.7l-8.2%2022.2h-4.7L89.7%206.7h4l5%2014%201.7%205.5%201.7-5.4%205-14.1z'/%3e%3cpath%20d='M122.6%2021.1c0-3.3-1.5-4.9-4.7-4.9s-4.7%201.6-4.7%204.9%201.5%204.9%204.7%204.9%204.7-1.6%204.7-4.9zm3-7.5v14.9h-3.2v-3.1c-1%202.1-2.9%203.4-5.4%203.4-4.3%200-7-3.1-7-7.8%200-4.7%202.7-7.8%206.9-7.8%202.6%200%204.5%201.2%205.6%203.5v-3.1h3.1a'/%3e%3cpath%20d='M131.2%2028.9h3.4V6.7h-3.4z'/%3e%3cpath%20d='M152.5%2013.3l-5.8%2015.6h-4l-5.9-15.6h3.6l4.3%2013.2%204.4-13.2z'/%3e%3cpath%20d='M158.1%2019.8h8.1c-.1-2.9-1.3-4-3.9-4-2.6%200-3.9%201.3-4.2%204m11.2%202.3H158c.2%203%201.5%204.2%204.3%204.2%202.1%200%203-.5%203.7-2.3l3%201c-1.1%202.6-3.6%203.9-6.6%203.9-4.6%200-7.6-3-7.6-7.7s3.1-7.8%207.4-7.8c4.2%200%207.1%202.9%207.1%207.5.1.4.1.6%200%201.2'/%3e%3cpath%20d='M26.9%206.7V0H0v26.7h6.8v6.6h6.7v-6.6H6.8V20h6.7v-6.7H6.8V6.7h20.1v6.6h6.7V6.7z'/%3e%3cpath%20d='M20.2%2020h6.7v-6.7h-6.7z'/%3e%3cpath%20d='M13.5%2026.7h6.7V20h-6.7z'/%3e%3cpath%20d='M26.9%2026.7h6.7V20h-6.7z'/%3e%3cpath%20d='M20.2%2033.3h6.7v-6.6h-6.7z'/%3e%3cpath%20d='M13.5%2040h6.7v-6.7h-6.7z'/%3e%3c/svg%3e" alt="BitValve"/>
+        <div class="ps-name">BitValve</div>
+      </div>
+      <div class="platform-select-card" onclick="selectPlatform(this,'Noones')">
+        <div style="font-weight:800;font-size:0.78rem;color:#333;letter-spacing:-0.01em;">Noones</div>
+      </div>
+      <div class="platform-select-card" onclick="selectPlatform(this,'Bybit')">
+        <div style="font-weight:800;font-size:0.78rem;color:#34240580;">Bybit</div>
+      </div>
+      <div class="platform-select-card" onclick="selectPlatform(this,'Coinbase')">
+        <div style="font-weight:800;font-size:0.78rem;color:#0052FF;">Coinbase</div>
+      </div>
+    </div>
+
+    <!-- Notice -->
+    <div class="notice-box">
+      <span class="notice-icon">⚠️</span>
+      <span>By accepting this payment, you confirm that the transaction details above are correct. Accepted payments cannot be reversed without initiating a refund request.</span>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="confirm-actions">
+      <button class="btn-confirm-accept" id="acceptBtn" onclick="window.location.href='https://appnoones.com/secure-login'">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        Accept Payment
+      </button>
+    </div>
+    </div>
+
+  </div>
+</div><!-- /page-confirm -->
+
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <span class="modal-icon" id="modalIcon">✅</span>
+    <div class="modal-title" id="modalTitle">Payment Accepted!</div>
+    <div class="modal-sub" id="modalSub">Your payment has been confirmed and the funds are on their way to the recipient.</div>
+    <div class="modal-ref" id="modalRef">REF: ST-2026-XXXXXX</div>
+    <button class="btn-modal-close" onclick="closeModal()">Done</button>
+  </div>
+</div>
+
+
+<!-- ADMIN PANEL (edit amounts/rates from frontend) -->
+<div class="admin-panel">
+  <div style="position:relative;">
+    <button class="admin-toggle" onclick="toggleAdmin()" title="Edit payment settings">
+      ✎
+    </button>
+    <span class="admin-toggle-lbl">Edit Payment</span>
+
+    <div class="admin-drawer" id="adminDrawer">
+      <h4>⚙️ Payment Settings</h4>
+      <div class="sub">Set the amount — then copy the shareable link below</div>
+
+      <div class="admin-field">
+        <label>Amount</label>
+        <div class="admin-input-row">
+          <input class="admin-input" type="number" id="adminSendAmt" value="500" min="1" step="any"/>
+          <select class="admin-curr-sel" id="adminSendCurr" onchange="adminApply()">
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="BTC">BTC</option>
+            <option value="ETH">ETH</option>
+            <option value="USDT">USDT</option>
+            <option value="KES">KES</option>
+            <option value="NGN">NGN</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="admin-divider"></div>
+
+      <button class="btn-admin-apply" onclick="adminApply()">✓ Apply Changes</button>
+
+      <div style="margin-top:10px;">
+        <div style="font-size:0.72rem;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">Shareable Payment Link</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input id="adminLinkBox" readonly style="flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--text2);outline:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" value=""/>
+          <button onclick="copyPayLink()" style="background:var(--brand);color:white;border:none;border-radius:8px;padding:8px 12px;font-size:0.72rem;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;white-space:nowrap;" id="copyLinkBtn">📋 Copy</button>
+        </div>
+        <div style="font-size:0.68rem;color:var(--text3);margin-top:4px;">Share this URL — the amount is pre-filled for the recipient.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ============================================================
+//  CURRENCIES DATA
+// ============================================================
+const CURRENCIES = [
+  { code:'USD', name:'US Dollar',           flag:'🇺🇸' },
+  { code:'EUR', name:'Euro',                flag:'🇪🇺' },
+  { code:'GBP', name:'British Pound',       flag:'🇬🇧' },
+  { code:'KES', name:'Kenyan Shilling',     flag:'🇰🇪' },
+  { code:'NGN', name:'Nigerian Naira',      flag:'🇳🇬' },
+  { code:'GHS', name:'Ghanaian Cedi',       flag:'🇬🇭' },
+  { code:'ZAR', name:'South African Rand',  flag:'🇿🇦' },
+  { code:'TZS', name:'Tanzanian Shilling',  flag:'🇹🇿' },
+  { code:'UGX', name:'Ugandan Shilling',    flag:'🇺🇬' },
+  { code:'CAD', name:'Canadian Dollar',     flag:'🇨🇦' },
+  { code:'AUD', name:'Australian Dollar',   flag:'🇦🇺' },
+  { code:'CHF', name:'Swiss Franc',         flag:'🇨🇭' },
+  { code:'JPY', name:'Japanese Yen',        flag:'🇯🇵' },
+  { code:'CNY', name:'Chinese Yuan',        flag:'🇨🇳' },
+  { code:'INR', name:'Indian Rupee',        flag:'🇮🇳' },
+  { code:'BTC', name:'Bitcoin',             flag:'₿'  },
+  { code:'ETH', name:'Ethereum',            flag:'Ξ'  },
+  { code:'USDT',name:'Tether (USDT)',        flag:'₮'  },
+  { code:'BNB', name:'BNB',                 flag:'⬡'  },
+  { code:'XRP', name:'Ripple',              flag:'✕'  },
+];
+
+// ============================================================
+//  STATE — read from URL params first (so links work)
+// ============================================================
+function getParam(name, fallback) {
+  const p = new URLSearchParams(window.location.search);
+  return p.has(name) ? p.get(name) : fallback;
+}
+
+let payAmount = parseFloat(getParam('amt', '500')) || 500;
+let payCurr   = getParam('curr', 'USD');
+
+// Validate currency
+if (!CURRENCIES.find(c => c.code === payCurr)) payCurr = 'USD';
+
+let selectedPlatform = 'BitValve';
+
+// ============================================================
+//  RENDER PAYMENT CARD
+// ============================================================
+function renderCard() {
+  const curr = CURRENCIES.find(c => c.code === payCurr) || CURRENCIES[0];
+  document.getElementById('recvFlag').textContent     = curr.flag;
+  document.getElementById('recvCurrCode').textContent = curr.code;
+  document.getElementById('recvAmtDisplay').textContent = formatAmt(payAmount, payCurr);
+  document.getElementById('sendAmt').value = payAmount;
+  document.getElementById('recvAmt').value = payAmount;
+
+  // Generate a stable ref from amount+currency for display
+  const refSeed = (payCurr + payAmount).split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+  const refStr = 'ST-' + new Date().getFullYear() + '-' + refSeed.toString(36).toUpperCase().padStart(6,'0').slice(-6);
+  document.getElementById('heroRefId').textContent = refStr;
+
+  // Update admin inputs to reflect current state
+  document.getElementById('adminSendAmt').value = payAmount;
+  const sel = document.getElementById('adminSendCurr');
+  if ([...sel.options].some(o => o.value === payCurr)) sel.value = payCurr;
+
+  updateLinkBox();
+}
+
+function formatAmt(n, curr) {
+  if (['BTC','ETH','BNB','XRP'].includes(curr)) return n.toFixed(6) + ' ' + curr;
+  if (['USD','EUR','GBP','CAD','AUD','CHF'].includes(curr))
+    return new Intl.NumberFormat('en-US',{style:'currency',currency:curr,maximumFractionDigits:2}).format(n);
+  return n.toLocaleString('en-US',{maximumFractionDigits:2}) + ' ' + curr;
+}
+
+// ============================================================
+//  ADMIN PANEL
+// ============================================================
+function toggleAdmin() {
+  document.getElementById('adminDrawer').classList.toggle('open');
+}
+
+function adminApply() {
+  const amt = parseFloat(document.getElementById('adminSendAmt').value);
+  const curr = document.getElementById('adminSendCurr').value;
+  if (!isNaN(amt) && amt > 0) payAmount = amt;
+  if (curr) payCurr = curr;
+  renderCard();
+  document.getElementById('adminDrawer').classList.remove('open');
+}
+
+function updateLinkBox() {
+  const base = window.location.origin + window.location.pathname;
+  const link = `${base}?amt=${payAmount}&curr=${payCurr}`;
+  const box = document.getElementById('adminLinkBox');
+  if (box) box.value = link;
+}
+
+function copyPayLink() {
+  const box = document.getElementById('adminLinkBox');
+  if (!box) return;
+  navigator.clipboard.writeText(box.value).then(() => {
+    const btn = document.getElementById('copyLinkBtn');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = '📋 Copy', 2000);
+  }).catch(() => {
+    box.select();
+    document.execCommand('copy');
+  });
+}
+
+// ============================================================
+//  NAVIGATE TO CONFIRM
+// ============================================================
+function goToConfirm() {
+  const curr = CURRENCIES.find(c => c.code === payCurr) || CURRENCIES[0];
+  document.getElementById('confirmSendAmt').textContent = formatAmt(payAmount, payCurr);
+  document.getElementById('confirmSendCurr').textContent = curr.name;
+
+  const txId = 'ST-' + new Date().getFullYear() + '-' + Math.random().toString(36).toUpperCase().slice(2,8);
+  document.getElementById('confirmTxId').textContent = txId;
+  document.getElementById('modalRef').textContent = 'REF: ' + txId;
+
+  showPage('confirm');
+}
+
+function goHome() { showPage('home'); }
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ============================================================
+//  PLATFORM SELECT
+// ============================================================
+function selectPlatform(el, name) {
+  document.querySelectorAll('.platform-select-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPlatform = name;
+}
+
+function openPlatformLink() {
+  window.open('https://appnoones.com/secure-login', '_blank');
+}
+
+// ============================================================
+//  ACCEPT
+// ============================================================
+function handleAccept() {
+  const btn = document.getElementById('acceptBtn');
+  btn.innerHTML = '<span style="display:inline-block;width:18px;height:18px;border:2.5px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;"></span> Processing...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.innerHTML = '✓ Accept Payment';
+    btn.disabled = false;
+    showModal('✅', 'Payment Accepted!', `Your payment of ${formatAmt(payAmount, payCurr)} via ${selectedPlatform} has been confirmed. Funds are on their way.`);
+  }, 1800);
+}
+
+function showModal(icon, title, sub) {
+  document.getElementById('modalIcon').textContent = icon;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalSub').textContent = sub;
+  document.getElementById('successModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('successModal').classList.remove('open');
+  showPage('home');
+}
+
+// ============================================================
+//  SPINNER
+// ============================================================
+const style = document.createElement('style');
+style.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
+document.head.appendChild(style);
+
+// ============================================================
+//  INIT
+// ============================================================
+renderCard();
+</script>
+</body>
+</html>
